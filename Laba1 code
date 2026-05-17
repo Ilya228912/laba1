@@ -1,0 +1,81 @@
+//C5 (Операція між матрицями)=3
+//C7 (Тип елементів матриці)=5
+//C11 (Дія з результуючою матрицею)=0
+public class MatrixProcessor {
+
+    public static void main(String[] args) {
+        try {
+            // Тип елементів — char
+            char[][] matrixA = {
+                    {'a', 'b', 'c'},
+                    {'d', 'e', 'f'}
+            };
+            char[][] matrixB = {
+                    {'\u0001', '\u0002', '\u0003'},
+                    {'\u0004', '\u0005', '\u0006'}
+            };
+
+            // 1 — Виконуємо дію C = A ^ B
+            char[][] matrixC = xorMatrices(matrixA, matrixB);
+
+            System.out.println("Матриця C (Результат XOR):");
+            for (char[] row : matrixC) {
+                for (char cell : row) {
+                    System.out.print((int) cell + " ");
+                }
+                System.out.println();
+            }
+
+            // 2 — Обчислюємо суму найменших елементів кожного стовпця
+            long sumOfMinElements = calculateSumOfMinInColumns(matrixC);
+            System.out.println("\nСума найменших елементів кожного стовпця: " + sumOfMinElements);
+
+        } catch (NullPointerException e) {
+            System.err.println("Помилка: Матриця не ініціалізована.");
+        } catch (IllegalArgumentException e) {
+            System.err.println("Помилка: " + e.getMessage());
+        } catch (Exception e) {
+            System.err.println("Непередбачена помилка: " + e.getMessage());
+        }
+    }
+
+    public static char[][] xorMatrices(char[][] a, char[][] b) {
+        if (a == null || b == null) {
+            throw new NullPointerException();
+        }
+        if (a.length != b.length || a[0].length != b[0].length) {
+            throw new IllegalArgumentException("Матриці повинні бути однакового розміру");
+        }
+
+        int rows = a.length;
+        int cols = a[0].length;
+        char[][] result = new char[rows][cols];
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                result[i][j] = (char) (a[i][j] ^ b[i][j]);
+            }
+        }
+        return result;
+    }
+
+    public static long calculateSumOfMinInColumns(char[][] matrix) {
+        if (matrix == null || matrix.length == 0) {
+            return 0;
+        }
+
+        int cols = matrix[0].length;
+        long totalSum = 0;
+
+        for (int j = 0; j < cols; j++) {
+            char minInCol = matrix[0][j];
+            for (int i = 1; i < matrix.length; i++) {
+                if (matrix[i][j] < minInCol) {
+                    minInCol = matrix[i][j];
+                }
+            }
+            totalSum += minInCol;
+        }
+        return totalSum;
+    }
+}
